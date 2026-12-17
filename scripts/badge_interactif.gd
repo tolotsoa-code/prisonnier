@@ -9,4 +9,3 @@ func _draw() -> void:
 	draw_rect(Rect2(0, 1, 17, 5), Color("FFF0B0"))
 	_dessiner_texte(libelle, Vector2(0, -34))
 	_dessiner_invite()
-

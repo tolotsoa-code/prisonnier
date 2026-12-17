@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#51524e"/><stop offset=".7" stop-color="#393d3a"/><stop offset="1" stop-color="#292e2c"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#484b46"/><stop offset="1" stop-color="#272b29"/></linearGradient>
+ <linearGradient id="light" x2="0" y2="1"><stop stop-color="#e1c27a" stop-opacity=".28"/><stop offset="1" stop-color="#e1c27a" stop-opacity="0"/></linearGradient>
+ <pattern id="grain" width="83" height="67" patternUnits="userSpaceOnUse"><path d="M8 17h2m28 35h3m31-43h2M18 61h1" stroke="#c4c0ae" stroke-opacity=".10"/><path d="M0 34h13m44-25h9" stroke="#171b19" stroke-opacity=".18"/></pattern>
+ <pattern id="tile" width="145" height="98" patternUnits="userSpaceOnUse"><path d="M0 0h145M0 0v98" fill="none" stroke="#1e2321" stroke-opacity=".42" stroke-width="3"/><path d="M14 15h46m-38 5h22M92 72h33" stroke="#b8b4a4" stroke-opacity=".08" stroke-width="2"/></pattern>
+ <filter id="shadow"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<!-- Old institutional masonry -->
+<path fill="url(#wall)" d="M0 0h1280v535H0z"/><path fill="url(#tile)" d="M0 0h1280v535H0z"/><path fill="url(#grain)" d="M0 0h1280v535H0z"/>
+<path fill="#262b29" opacity=".52" d="M0 0h1280v24H0zM0 512h1280v28H0z"/>
+<!-- damp stains -->
+<path fill="#252b29" opacity=".25" d="M0 60q90 26 122 0t97 0v190q-81-20-128 8T0 235zm1060 10q47 32 95 4t125 12v184q-60-29-108 4t-112 1z"/>
+<!-- cold moonlight and barred window -->
+<path fill="url(#light)" d="M80 180h170v305H80z"/>
+<path fill="#242c2d" d="M62 128h205v177H62z"/><path fill="#81908e" d="M76 142h177v149H76z"/><path fill="#5e7374" opacity=".8" d="M76 142h177v149H76z"/>
+<path fill="#d5d0b9" opacity=".22" d="M76 142h177v149H76z"/>
+<g stroke="#292f2d" stroke-width="9"><path d="M103 143v147m42-147v147m42-147v147m42-147v147M77 191h175m-175 50h175"/></g>
+<path stroke="#b8b8a9" stroke-opacity=".35" stroke-width="3" fill="none" d="M81 145h167v142H81z"/>
+<!-- bunk bed -->
+<ellipse cx="230" cy="508" rx="190" ry="21" fill="#101412" opacity=".6" filter="url(#shadow)"/>
+<path fill="#252b29" d="M74 407h329v25H74zM91 424h18v92H91zm282 0h18v92h-18z"/>
+<path fill="#6c7067" d="M93 354h278v59H93z"/><path fill="#8a897e" d="M110 358h79v36h-79z"/><path fill="#555e5b" d="M94 394h277v20H94z"/>
+<path fill="#77796c" d="M94 416h277v16H94z"/><path fill="#292e2c" d="M90 512h302v15H90z"/>
+<path fill="none" stroke="#9a9b8d" stroke-opacity=".4" stroke-width="3" d="M99 411h265m-252 18v75m261-75v75"/>
+<!-- cell door and frame -->
+<path fill="#252a28" d="M431 117h387v418H431z"/><path fill="#535650" d="M445 128h355v394H445z"/>
+<path fill="#343a37" d="M458 148h329v361H458z"/>
+<path fill="none" stroke="#98988b" stroke-width="13" d="M437 122h377v408H437z"/>
+<path fill="none" stroke="#a4a498" stroke-width="8" d="M473 144v375m42-375v375m42-375v375m42-375v375m42-375v375m42-375v375m42-375v375m42-375v375m42-375v375M450 247h354M450 367h354M450 490h354"/>
+<path fill="#77796d" d="M765 294h29v58h-29z"/><circle cx="779" cy="322" r="5" fill="#ddbd6e"/>
+<rect x="511" y="169" width="231" height="37" rx="3" fill="#343936"/><text x="626" y="195" fill="#c3bfae" font-family="serif" font-size="22" letter-spacing="5" text-anchor="middle">CELLULE 12</text>
+<!-- guard post desk and wall lamp -->
+<path fill="#252927" d="M896 400h318v24H896zM920 424h22v79h-22zm271 0h22v79h-22z"/>
+<path fill="#514a3c" d="M1036 60h75v13h-75z"/><path fill="#d8bd7b" opacity=".72" d="M1050 73h48l77 239H974z"/>
+<path fill="#c5a764" d="M1051 74h45v14h-45z"/><path fill="#202422" d="M1063 44h22v18h-22z"/>
+<path fill="#302d26" opacity=".45" d="M976 290h170v20H976z"/>
+<!-- corridor floor and perspective -->
+<path fill="url(#floor)" d="M0 535h1280v185H0z"/><path fill="#c5a764" opacity=".38" d="M0 536h1280v7H0z"/>
+<path fill="none" stroke="#70736a" stroke-opacity=".26" stroke-width="3" d="M0 640h1280M0 682h1280M180 540l-70 180m380-180-25 180m440-180 25 180m280-180 70 180"/>
+<path fill="#202523" opacity=".4" d="M0 700h1280v20H0z"/>
+<!-- subtle vignette -->
+<path fill="none" stroke="#111513" stroke-opacity=".55" stroke-width="42" d="M21 21h1238v678H21z"/>
+</svg>
