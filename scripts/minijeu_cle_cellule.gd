@@ -8,6 +8,7 @@ const ERREURS_MAX := 3
 
 const SPRITE_GARDIEN_1 := preload("res://images/personnages/npc/cap/1.png")
 const SPRITE_GARDIEN_2 := preload("res://images/personnages/npc/cap/2.png")
+const SPRITE_GARDIEN_DOS := preload("res://images/personnages/npc/cap/dos.png")
 const SPRITE_PRISONNIER_1 := preload("res://images/personnages/npc/hood/poor-kid1.png")
 const SPRITE_PRISONNIER_2 := preload("res://images/personnages/npc/hood/poor-kid2.png")
 
@@ -83,7 +84,6 @@ func _process(delta: float) -> void:
 
 			# Le garde repart dans l'autre direction.
 			_maj_orientation_garde()
-			_gardien.play("marche")
 
 	else:
 		# Déplacement du garde.
@@ -120,7 +120,7 @@ func _commencer_pause() -> void:
 	# À gauche, il regarde dans le sens opposé à la clé.
 	_dos_tourne = _garde_x <= GARDE_GAUCHE + 1.0
 
-	_gardien.play("repos")
+	_gardien.play("dos" if _dos_tourne else "repos")
 	_jouer(SON_METAL)
 
 
@@ -128,9 +128,16 @@ func _maj_orientation_garde() -> void:
 	if not is_instance_valid(_gardien):
 		return
 
-	# Modifier cette condition si tes PNG regardent
-	# naturellement vers la gauche.
-	_gardien.flip_h = _direction < 0.0
+	if is_instance_valid(_tween_retour) and _tween_retour.is_running():
+		_tween_retour.kill()
+
+	_tween_retour = create_tween()
+	_tween_retour.tween_property(_gardien, "scale:x", 0.45, 0.12)
+	_tween_retour.tween_callback(func():
+		_gardien.flip_h = _direction < 0.0
+		_gardien.play("dos" if _direction < 0.0 else "marche")
+	)
+	_tween_retour.tween_property(_gardien, "scale:x", 5.0, 0.12)
 
 
 # =========================================================
@@ -158,7 +165,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	# Le garde ne surveille plus la clé lorsqu'il
 	# s'éloigne vers la gauche.
-	var garde_regarde_ailleurs := _direction < 0.0
+	var garde_regarde_ailleurs := (
+		_direction < 0.0
+		and _gardien.animation == "dos"
+	)
 
 	if garde_regarde_ailleurs:
 		_recuperer_cle()
@@ -296,6 +306,10 @@ func _creer_decor() -> void:
 	_gardien.sprite_frames.set_animation_speed("repos", 1.0)
 	_gardien.sprite_frames.set_animation_loop("repos", true)
 	_gardien.sprite_frames.add_frame("repos", SPRITE_GARDIEN_1)
+	_gardien.sprite_frames.add_animation("dos")
+	_gardien.sprite_frames.set_animation_speed("dos", 1.0)
+	_gardien.sprite_frames.set_animation_loop("dos", true)
+	_gardien.sprite_frames.add_frame("dos", SPRITE_GARDIEN_DOS)
 
 	_gardien.animation = "repos"
 	_gardien.position = Vector2(_garde_x, 652)
@@ -659,7 +673,7 @@ func _demarrer() -> void:
 		disparition.tween_callback(_intro.queue_free)
 
 	_gardien.play("marche")
-	_maj_orientation_garde()
+	_gardien.flip_h = false
 
 	_audio_ambiance.play()
 	_maj_interface()
@@ -686,6 +700,9 @@ func _reinitialiser_minijeu() -> void:
 
 	if is_instance_valid(_tween_action):
 		_tween_action.kill()
+
+	if is_instance_valid(_tween_retour):
+		_tween_retour.kill()
 
 	if is_instance_valid(_tween_cle):
 		_tween_cle.kill()
