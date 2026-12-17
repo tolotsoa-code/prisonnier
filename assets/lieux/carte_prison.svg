@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+ <linearGradient id="papier" x2="0" y2="1"><stop stop-color="#f1eee4"/><stop offset="1" stop-color="#dcd8cc"/></linearGradient>
+ <pattern id="grain" width="83" height="71" patternUnits="userSpaceOnUse"><circle cx="9" cy="12" r="1" fill="#5d625a" opacity=".11"/><circle cx="57" cy="43" r="1.4" fill="#867d67" opacity=".10"/><path d="M24 62l12-2m32-48 8 1" stroke="#706c5f" stroke-opacity=".07"/></pattern>
+ <pattern id="hachures" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v12" stroke="#65726b" stroke-opacity=".12" stroke-width="3"/></pattern>
+ <filter id="ombre" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<path fill="url(#papier)" d="M0 0h1280v720H0z"/><path fill="url(#grain)" d="M0 0h1280v720H0z"/>
+<!-- Cadre de dossier et repères topographiques -->
+<path fill="none" stroke="#777c70" stroke-opacity=".28" stroke-width="2" d="M26 36h1228v648H26z"/>
+<path fill="none" stroke="#777c70" stroke-opacity=".18" stroke-width="1" d="M36 46h1208v628H36z"/>
+<g stroke="#737a70" stroke-opacity=".26" stroke-width="2"><path d="M50 32v18m40-18v10m40-10v18m40-18v10m40-10v18m40-18v10m40-10v18m40-18v10m40-10v18m40-18v10m40-10v18m40-18v10m40-10v18m40-18v10m40-10v18m40-18v10m40-10v18m40-18v10m40-10v18m40-18v10m40-10v18m40-18v10m40-10v18m40-18v10m40-10v18m40-18v10m40-10v18m40-18v10m40-10v18m40-18v10m40-10v18"/></g>
+<!-- Plan général de la prison -->
+<path fill="#e6e3d9" stroke="#777f75" stroke-width="4" d="M76 143h1128v322H76z"/>
+<path fill="url(#hachures)" d="M86 153h1108v302H86z"/>
+<path fill="none" stroke="#69766e" stroke-width="18" d="M100 160h1080v288H100z"/>
+<path fill="#d6d8ce" stroke="#64716a" stroke-width="4" d="M150 177h980v88H150zM150 344h980v82H150z"/>
+<path fill="none" stroke="#899187" stroke-width="5" d="M145 279h990m-990 49h990"/>
+<!-- Cell blocks at the top of the plan -->
+<g fill="#bdc5bb" stroke="#66736c" stroke-width="3">
+ <path d="M166 188h78v63h-78zM257 188h78v63h-78zM348 188h78v63h-78zM439 188h78v63h-78z"/>
+ <path d="M553 188h78v63h-78zM644 188h78v63h-78zM735 188h78v63h-78zM826 188h78v63h-78z"/>
+ <path d="M940 188h78v63h-78zM1031 188h78v63h-78z"/>
+</g>
+<g stroke="#e9e7de" stroke-width="3"><path d="M178 195v49m20-49v49m20-49v49m20-49v49M269 195v49m20-49v49m20-49v49m20-49v49M360 195v49m20-49v49m20-49v49m20-49v49M451 195v49m20-49v49m20-49v49m20-49v49M565 195v49m20-49v49m20-49v49m20-49v49M656 195v49m20-49v49m20-49v49m20-49v49M747 195v49m20-49v49m20-49v49m20-49v49M838 195v49m20-49v49m20-49v49m20-49v49M952 195v49m20-49v49m20-49v49m20-49v49M1043 195v49m20-49v49m20-49v49m20-49v49"/></g>
+<!-- Passageways linking the mission sites -->
+<path fill="none" stroke="#ac925b" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 20" d="M365 306h153m246 0h153"/>
+<path fill="none" stroke="#89968c" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 17" d="M640 465v90"/>
+<g fill="#f1eee4" stroke="#8b7950" stroke-width="4"><circle cx="365" cy="306" r="8"/><circle cx="518" cy="306" r="8"/><circle cx="762" cy="306" r="8"/><circle cx="915" cy="306" r="8"/></g>
+<!-- Yard and service rooms below the cell blocks -->
+<path fill="#cbd0c6" stroke="#69756d" stroke-width="3" d="M180 364h250v47H180zM515 364h250v47H515zM850 364h250v47H850z"/>
+<path fill="none" stroke="#899287" stroke-width="3" d="M195 376h220m-220 13h220m-220 13h220m-205-38v37m47-37v37m48-37v37m47-37v37m47-37v37M530 376h220m-220 13h220m-220 13h220m-205-38v37m47-37v37m48-37v37m47-37v37m47-37v37M865 376h220m-220 13h220m-220 13h220m-205-38v37m47-37v37m48-37v37m47-37v37m47-37v37"/>
+<!-- Current position marker -->
+<circle cx="640" cy="574" r="37" fill="#344d77" opacity=".12"/>
+<circle cx="640" cy="574" r="26" fill="none" stroke="#344d77" stroke-width="3" stroke-dasharray="4 7"/>
+<path fill="#344d77" d="M640 539c-12 0-21 9-21 21 0 16 21 34 21 34s21-18 21-34c0-12-9-21-21-21zm0 29a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/>
+<text x="640" y="628" text-anchor="middle" fill="#344d77" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="2">VOUS ÊTES ICI</text>
+<!-- Compass and archive stamp -->
+<g transform="translate(1148 559)"><circle r="36" fill="#ece9df" stroke="#66736c" stroke-width="2"/><path d="M0-26 8 0 0 26-8 0z" fill="#344d77"/><path d="M0-26 0 26 8 0z" fill="#b7985d"/><text x="0" y="-43" text-anchor="middle" fill="#47584f" font-family="serif" font-size="14" font-weight="700">N</text></g>
+<text x="93" y="646" fill="#7b7c70" font-family="monospace" font-size="14" letter-spacing="2">PLAN DE SÉCURITÉ  /  AILE NORD</text>
+<text x="93" y="668" fill="#969587" font-family="monospace" font-size="11" letter-spacing="1">DOCUMENT CONFIDENTIEL  •  NE PAS LAISSER TRAÎNER</text>
+<path fill="none" stroke="#4d5b55" stroke-opacity=".32" stroke-width="3" d="M1190 650h-27m27 12h-48m48 12h-30M61 650h20m-20 12h34m-34 12h20"/>
+</svg>
