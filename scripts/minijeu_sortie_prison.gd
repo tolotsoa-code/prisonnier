@@ -3,8 +3,9 @@ extends Minijeu
 ## puis utiliser le badge sur la porte principale.
 
 const DEPART_CELLULE := Vector2(115, 360)
-const DEPART_COUR := Vector2(85, 620)
+const DEPART_COUR := Vector2(100, 570)
 const ALERTE_MAX := 100.0
+const DECOR_COUR := preload("res://assets/cours.jpeg")
 
 const COUVERTURES_COULOIR := [
 	Rect2(500, 185, 145, 120),
@@ -376,36 +377,20 @@ func _dessiner_couloir() -> void:
 
 
 func _dessiner_cour() -> void:
-	draw_rect(Rect2(0, 0, 1280, 720), Color("89918D"))
-	draw_rect(Rect2(0, 0, 1280, 115), Color("596460"))
-	draw_rect(Rect2(0, 115, 1280, 24), Color("454E4A"))
-	draw_rect(Rect2(0, 585, 1280, 135), Color("626A66"))
-	# Façade de la prison et fenêtres grillagées.
-	draw_rect(Rect2(70, 30, 1140, 80), Color("AEB5AE"))
-	for x in [140, 360, 580, 800, 1020]:
-		draw_rect(Rect2(x, 48, 100, 45), Color("35413D"))
-		for barre_x in range(x + 12, x + 100, 19):
-			draw_line(Vector2(barre_x, 48), Vector2(barre_x, 93), Color("C7CCC5"), 4)
-	# Zones de couverture et éléments de décor associés.
+	# Image 16:9 ajustée à la résolution du projet; les éléments de jeu restent au-dessus.
+	draw_texture_rect(DECOR_COUR, Rect2(Vector2.ZERO, Vector2(1280, 720)), false)
+	# Zones de couverture superposées aux abris visibles dans l'image.
 	_dessiner_couvertures(COUVERTURES_COUR)
-	for zone in COUVERTURES_COUR:
-		draw_rect(zone.grow(-18), Color("65715F"))
-		draw_rect(zone.grow(-18), Color("3D4942"), false, 4)
-		draw_circle(zone.position + Vector2(25, 25), 10, Color("8A9A70"))
-	# Marques au sol et grille de drainage.
-	draw_arc(Vector2(640, 375), 175, 0.0, TAU, 48, Color("B7BDB5"), 3)
-	draw_line(Vector2(640, 200), Vector2(640, 550), Color("B7BDB5"), 3)
-	for x in range(30, 1280, 40):
-		draw_line(Vector2(x, 650), Vector2(x + 22, 650), Color("929994"), 2)
 	# Gardien et cône de vision.
 	_dessiner_garde(_garde_cour, _direction_cour, 325.0, 42.0)
-	# Porte finale : les deux battants s'écartent pendant l'animation.
+	# Porte finale alignée avec la sortie représentée dans l'image.
 	var ecart := _ouverture_finale * 70.0
-	draw_rect(Rect2(1120 - ecart, 280, 30, 160), Color("303A36"))
-	draw_rect(Rect2(1160 + ecart, 280, 30, 160), Color("303A36"))
-	draw_rect(Rect2(1120 - ecart, 280, 70 + ecart * 2.0, 160), Color("C4C9C2"), false, 5)
-	draw_string(ThemeDB.fallback_font, Vector2(1080, 475), "SORTIE", HORIZONTAL_ALIGNMENT_CENTER, 160, 22, Color("F3EFE6"))
-	draw_string(ThemeDB.fallback_font, Vector2(0, 570), "COUR DE LA PRISON", HORIZONTAL_ALIGNMENT_CENTER, 1280, 20, Color("F3EFE6"))
+	draw_rect(Rect2(505, 548, 190, 118), Color("303A36"), false, 7)
+	draw_rect(Rect2(520 - ecart, 566, 78, 92), Color("596460"))
+	draw_rect(Rect2(602 + ecart, 566, 78, 92), Color("596460"))
+	draw_rect(Rect2(520 - ecart, 566, 78, 92), Color("C4C9C2"), false, 4)
+	draw_rect(Rect2(602 + ecart, 566, 78, 92), Color("C4C9C2"), false, 4)
+	draw_string(ThemeDB.fallback_font, Vector2(520, 540), "SORTIE", HORIZONTAL_ALIGNMENT_CENTER, 160, 22, Color("FFFFFF"))
 
 
 func _dessiner_couvertures(zones: Array) -> void:

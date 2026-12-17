@@ -13,7 +13,7 @@ const DRAPEAU_MISSION_2 := "mission_2_terminee"
 const DRAPEAU_MISSION_3 := "mission_3_terminee"
 const DRAPEAU_JEU_TERMINE := "jeu_termine"
 
-## Drapeaux : petites informations vrai/faux (ex. "parle_rado").
+## Drapeaux : petites informations vrai/faux (ex. "parle_rado").  
 var drapeaux: Dictionary = {}
 ## Objets collectés, dans l'ordre d'obtention.
 var inventaire: Array[String] = []
@@ -27,7 +27,7 @@ var lieu_retour := ""
 ## Nom du minijeu en cours (fixé par le lieu avant le lancement).
 var minijeu_en_cours := ""
 
-
+	
 func _ready() -> void:
 	_creer_actions()
 
