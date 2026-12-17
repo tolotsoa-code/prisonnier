@@ -23,6 +23,8 @@ var _garde_x := GARDE_GAUCHE
 var _direction := 1.0
 var _pause := 0.0
 var _dos_tourne := false
+var _inverser_apres_pause := false
+var _temps_avant_retournement := 1.6
 var _erreurs := 0
 var _actif := false
 var _a_demarre := false
@@ -79,11 +81,14 @@ func _process(delta: float) -> void:
 		_pause = maxf(0.0, _pause - delta)
 
 		if _pause <= 0.0:
-			_direction *= -1.0
+			if _inverser_apres_pause:
+				_direction *= -1.0
+			_inverser_apres_pause = false
 			_dos_tourne = false
 
-			# Le garde repart dans l'autre direction.
+			# Le garde reprend sa ronde après un court regard.
 			_maj_orientation_garde()
+			_temps_avant_retournement = randf_range(1.1, 2.4)
 
 	else:
 		# Déplacement du garde.
@@ -97,11 +102,20 @@ func _process(delta: float) -> void:
 
 		if _garde_x >= GARDE_DROITE:
 			_garde_x = GARDE_DROITE
+			_inverser_apres_pause = true
 			_commencer_pause()
 
 		elif _garde_x <= GARDE_GAUCHE:
 			_garde_x = GARDE_GAUCHE
+			_inverser_apres_pause = true
 			_commencer_pause()
+
+		else:
+			# Le gardien peut s'arrêter et regarder ailleurs en plein trajet.
+			_temps_avant_retournement -= delta
+			if _temps_avant_retournement <= 0.0:
+				_inverser_apres_pause = false
+				_commencer_pause()
 
 	_gardien.position.x = _garde_x
 
@@ -113,14 +127,11 @@ func _process(delta: float) -> void:
 
 
 func _commencer_pause() -> void:
-	# Une durée différente à chaque arrêt.
-	_pause = randf_range(0.8, 1.8)
-
-	# À droite, le garde regarde encore vers la clé.
-	# À gauche, il regarde dans le sens opposé à la clé.
-	_dos_tourne = _garde_x <= GARDE_GAUCHE + 1.0
-
-	_gardien.play("dos" if _dos_tourne else "repos")
+	# Chaque arrêt est une courte occasion de voir son dos,
+	# où qu'il se trouve sur sa trajectoire.
+	_pause = randf_range(0.35, 0.7)
+	_dos_tourne = true
+	_animer_pose_garde("dos", randf() < 0.5)
 	_jouer(SON_METAL)
 
 
@@ -128,16 +139,23 @@ func _maj_orientation_garde() -> void:
 	if not is_instance_valid(_gardien):
 		return
 
+	_animer_pose_garde("marche", _direction < 0.0)
+
+
+func _animer_pose_garde(pose: StringName, inverser: bool) -> void:
+	if not is_instance_valid(_gardien):
+		return
+
 	if is_instance_valid(_tween_retour) and _tween_retour.is_running():
 		_tween_retour.kill()
 
 	_tween_retour = create_tween()
-	_tween_retour.tween_property(_gardien, "scale:x", 0.45, 0.12)
+	_tween_retour.tween_property(_gardien, "scale:x", 0.45, 0.08)
 	_tween_retour.tween_callback(func():
-		_gardien.flip_h = _direction < 0.0
-		_gardien.play("dos" if _direction < 0.0 else "marche")
+		_gardien.flip_h = inverser
+		_gardien.play(pose)
 	)
-	_tween_retour.tween_property(_gardien, "scale:x", 5.0, 0.12)
+	_tween_retour.tween_property(_gardien, "scale:x", 5.0, 0.08)
 
 
 # =========================================================
@@ -163,10 +181,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	get_viewport().set_input_as_handled()
 
-	# Le garde ne surveille plus la clé lorsqu'il
-	# s'éloigne vers la gauche.
+	# La clé n'est accessible que pendant une courte pose de dos.
 	var garde_regarde_ailleurs := (
-		_direction < 0.0
+		_pause > 0.0
+		and _dos_tourne
 		and _gardien.animation == "dos"
 	)
 
@@ -659,6 +677,7 @@ func _demarrer() -> void:
 
 	_a_demarre = true
 	_actif = true
+	_temps_avant_retournement = randf_range(0.8, 2.2)
 
 	if is_instance_valid(_intro):
 		var disparition := create_tween()
@@ -691,6 +710,8 @@ func _reinitialiser_minijeu() -> void:
 	_direction = 1.0
 	_pause = 0.0
 	_dos_tourne = false
+	_inverser_apres_pause = false
+	_temps_avant_retournement = randf_range(0.8, 2.2)
 	_erreurs = 0
 
 	_message_alerte = ""
