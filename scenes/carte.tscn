@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://i2pqkgpkqxoa"]
+
+[ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="3"]
+
+[node name="Carte" type="Node2D" unique_id=1063005487]
+script = ExtResource("1")
+nom_lieu = "carte"
+titre = "La carte"
+couleur_fond = Color(0.953, 0.937, 0.902, 1)
+dialogue_arrivee = "carte_intro"
+
+[node name="Depart" type="Marker2D" parent="." unique_id=1671978303]
+position = Vector2(640, 600)
+
+[node name="DepuisCour" type="Marker2D" parent="." unique_id=552271354]
+position = Vector2(250, 420)
+
+[node name="DepuisBlocB" type="Marker2D" parent="." unique_id=1944339081]
+position = Vector2(640, 420)
+
+[node name="DepuisBlocC" type="Marker2D" parent="." unique_id=262940960]
+position = Vector2(1030, 420)
+
+[node name="SortieCour" parent="." unique_id=1511470133 instance=ExtResource("3")]
+position = Vector2(250, 230)
+destination = "res://scenes/cour.tscn"
+libelle = "Cour — clé"
+taille = Vector2(260, 150)
+requiert_interaction = true
+
+[node name="SortieBlocB" parent="." unique_id=701576919 instance=ExtResource("3")]
+position = Vector2(640, 230)
+destination = "res://scenes/bloc_b.tscn"
+libelle = "Bloc B — badge"
+drapeau_requis = "cle_cellule_obtenue"
+message_bloque = "Obtiens d'abord la clé de ta cellule."
+taille = Vector2(260, 150)
+requiert_interaction = true
+
+[node name="SortieBlocC" parent="." unique_id=69332116 instance=ExtResource("3")]
+position = Vector2(1030, 230)
+destination = "res://scenes/minijeux/sortie_prison.tscn"
+libelle = "Sortie de la prison"
+drapeau_requis = "badge_obtenu"
+message_bloque = "Récupère d'abord le badge spécial."
+taille = Vector2(260, 150)
+requiert_interaction = true
+
+[node name="Joueur" parent="." unique_id=757002058 instance=ExtResource("2")]
+position = Vector2(640, 600)

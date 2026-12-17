@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/cour_prison.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+
+[node name="Cour" type="Node2D"]
+script = ExtResource("1")
+nom_lieu = "cour_prison"
+titre = "La cour"
+couleur_fond = Color(0.52, 0.56, 0.54, 1)
+minijeu_scene = "res://scenes/minijeux/cellule_cle.tscn"
+minijeu_nom = "cle_cellule"
+minijeu_auto_au_premier_passage = false
+drapeau_minijeu_requis = "conseil_cle_recu"
+
+[node name="Depart" type="Marker2D" parent="."]
+position = Vector2(640, 560)
+
+[node name="DepuisCarte" type="Marker2D" parent="."]
+position = Vector2(640, 610)
+
+[node name="Retour" parent="." instance=ExtResource("4")]
+position = Vector2(640, 660)
+destination = "res://scenes/carte.tscn"
+point_arrivee = "DepuisCour"
+libelle = "Retour carte"
+taille = Vector2(250, 72)
+requiert_interaction = true
+
+[node name="Prisonnier" parent="." instance=ExtResource("3")]
+position = Vector2(380, 350)
+nom_affiche = "Prisonnier"
+dialogue_id = "cour_prisonnier"
+couleur = Color(0.73, 0.48, 0.32, 1)
+
+[node name="Borne" parent="." instance=ExtResource("5")]
+position = Vector2(920, 350)
+libelle = "Défi de la clé"
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(640, 560)

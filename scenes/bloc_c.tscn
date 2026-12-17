@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="3"]
+
+[node name="BlocC" type="Node2D"]
+script = ExtResource("1")
+nom_lieu = "bloc_c"
+titre = "Bloc C — troisième mission"
+couleur_fond = Color(0.38, 0.43, 0.42, 1)
+dialogue_arrivee = "bloc_c_arrivee"
+
+[node name="Depart" type="Marker2D" parent="."]
+position = Vector2(640, 560)
+
+[node name="Retour" parent="." instance=ExtResource("3")]
+position = Vector2(640, 660)
+destination = "res://scenes/carte.tscn"
+point_arrivee = "DepuisBlocC"
+libelle = "Retour carte"
+taille = Vector2(250, 72)
+requiert_interaction = true
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(640, 560)
+

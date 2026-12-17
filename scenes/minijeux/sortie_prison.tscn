@@ -1,0 +1,65 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/minijeu_sortie_prison.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/interactif.gd" id="3"]
+
+[sub_resource type="CircleShape2D" id="1"]
+radius = 46.0
+
+[sub_resource type="CircleShape2D" id="2"]
+radius = 46.0
+
+[sub_resource type="CircleShape2D" id="3"]
+radius = 46.0
+
+[sub_resource type="RectangleShape2D" id="4"]
+size = Vector2(24, 150)
+
+[node name="SortiePrison" type="Node2D"]
+script = ExtResource("1")
+nom_minijeu = "mission_3_sortie"
+proposer_reessayer_apres_echec = true
+texte_reussite = "Félicitations ! Tu as réussi à terminer ton évasion.\nTu es enfin sorti de la prison !"
+texte_echec = "Mission échouée ! Tu as été repéré. Essaie encore."
+texte_bouton_reessayer = "Réessayer"
+afficher_score = false
+attendre_confirmation_reussite = true
+texte_bouton_reussite = "Menu principal"
+montrer_bouton_retour_apres_echec = false
+
+[node name="PorteCelluleCollision" type="StaticBody2D" parent="."]
+position = Vector2(330, 360)
+
+[node name="Forme" type="CollisionShape2D" parent="PorteCelluleCollision"]
+shape = SubResource("4")
+
+[node name="PorteCellule" type="Area2D" parent="."]
+position = Vector2(294, 360)
+script = ExtResource("3")
+libelle = "Porte cellule"
+
+[node name="Forme" type="CollisionShape2D" parent="PorteCellule"]
+shape = SubResource("1")
+
+[node name="SortieCouloir" type="Area2D" parent="."]
+visible = false
+position = Vector2(1190, 360)
+script = ExtResource("3")
+libelle = "Vers la cour"
+
+[node name="Forme" type="CollisionShape2D" parent="SortieCouloir"]
+shape = SubResource("2")
+
+[node name="PortePrincipale" type="Area2D" parent="."]
+visible = false
+position = Vector2(1165, 360)
+script = ExtResource("3")
+libelle = "Porte principale"
+
+[node name="Forme" type="CollisionShape2D" parent="PortePrincipale"]
+shape = SubResource("3")
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(115, 360)
+

@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/minijeu_badge.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/badge.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="4"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(28, 120)
+
+[node name="BadgeReserve" type="Node2D"]
+script = ExtResource("1")
+nom_minijeu = "badge_reserve"
+proposer_reessayer_apres_echec = true
+texte_reussite = "Félicitations ! Tu as récupéré le badge spécial.\nTu peux maintenant continuer ton aventure."
+afficher_score = false
+
+[node name="PorteBloquee" type="StaticBody2D" parent="."]
+position = Vector2(420, 360)
+
+[node name="Forme" type="CollisionShape2D" parent="PorteBloquee"]
+shape = SubResource("1")
+
+[node name="Porte" parent="." instance=ExtResource("4")]
+position = Vector2(385, 360)
+libelle = "Porte"
+
+[node name="Badge" parent="." instance=ExtResource("3")]
+position = Vector2(1110, 360)
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(155, 370)
+

@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/rencontre_prison.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+
+[node name="BlocB" type="Node2D"]
+script = ExtResource("1")
+nom_lieu = "bloc_b"
+titre = "Aile B — la réserve"
+couleur_fond = Color(0.43, 0.48, 0.45, 1)
+dialogue_arrivee = "bloc_b_arrivee"
+minijeu_scene = "res://scenes/minijeux/badge_reserve.tscn"
+minijeu_nom = "badge_reserve"
+minijeu_auto_au_premier_passage = false
+drapeau_minijeu_requis = "conseil_badge_recu"
+
+[node name="Depart" type="Marker2D" parent="."]
+position = Vector2(640, 560)
+
+[node name="Retour" parent="." instance=ExtResource("4")]
+position = Vector2(640, 660)
+destination = "res://scenes/carte.tscn"
+point_arrivee = "DepuisBlocB"
+libelle = "Retour carte"
+taille = Vector2(250, 72)
+requiert_interaction = true
+
+[node name="PrisonnierDeux" parent="." instance=ExtResource("3")]
+position = Vector2(360, 340)
+nom_affiche = "Prisonnier"
+dialogue_id = "bloc_b_prisonnier"
+couleur = Color(0.37, 0.50, 0.46, 1)
+
+[node name="Borne" parent="." instance=ExtResource("5")]
+position = Vector2(980, 340)
+libelle = "Défi du badge"
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(640, 560)
+

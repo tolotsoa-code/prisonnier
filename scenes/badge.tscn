@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/badge_interactif.gd" id="1"]
+
+[sub_resource type="CircleShape2D" id="1"]
+radius = 38.0
+
+[node name="Badge" type="Area2D"]
+script = ExtResource("1")
+libelle = "Badge spécial"
+
+[node name="Forme" type="CollisionShape2D" parent="."]
+shape = SubResource("1")
+
