@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+ <linearGradient id="mur" x2="0" y2="1"><stop stop-color="#485552"/><stop offset="1" stop-color="#293633"/></linearGradient>
+ <linearGradient id="beton" x2="0" y2="1"><stop stop-color="#989990"/><stop offset="1" stop-color="#646c66"/></linearGradient>
+ <linearGradient id="lumiere" x2="0" y2="1"><stop stop-color="#d7c79d" stop-opacity=".17"/><stop offset="1" stop-color="#d7c79d" stop-opacity="0"/></linearGradient>
+ <pattern id="pierre" width="116" height="71" patternUnits="userSpaceOnUse"><path d="M0 0h116M0 0v71" stroke="#202a27" stroke-opacity=".3" stroke-width="3"/><path d="M14 18h42m34 36h19M62 7h28" stroke="#d4d1c4" stroke-opacity=".06" stroke-width="2"/></pattern>
+ <pattern id="grain" width="71" height="67" patternUnits="userSpaceOnUse"><circle cx="9" cy="18" r="1.5" fill="#e2e0d5" opacity=".18"/><circle cx="50" cy="42" r="1" fill="#252b27" opacity=".25"/><path d="M26 60l9-2" stroke="#e2e0d5" stroke-opacity=".12"/></pattern>
+ <filter id="soft"><feGaussianBlur stdDeviation="24"/></filter>
+</defs>
+<!-- Enclosed yard floor -->
+<path fill="url(#beton)" d="M0 0h1280v720H0z"/>
+<ellipse cx="640" cy="514" rx="590" ry="245" fill="#d8d3bd" opacity=".12" filter="url(#soft)"/>
+<path fill="url(#grain)" d="M0 220h1280v500H0z"/>
+<!-- High perimeter wall -->
+<path fill="url(#mur)" d="M0 0h1280v238H0z"/>
+<path fill="url(#pierre)" d="M0 0h1280v238H0z"/>
+<path fill="#202927" d="M0 221h1280v30H0z"/>
+<path fill="#717972" d="M0 243h1280v8H0z"/>
+<!-- Cell block facade -->
+<path fill="#a2a69d" d="M65 43h1150v168H65z"/>
+<path fill="#c2c2b5" opacity=".17" d="M65 43h1150v15H65z"/>
+<path fill="#303b37" d="M65 203h1150v11H65z"/>
+<text x="640" y="34" text-anchor="middle" fill="#ece8d9" font-family="sans-serif" font-weight="700" font-size="21" letter-spacing="5">CENTRE PÉNITENTIAIRE  •  COUR NORD</text>
+<!-- Recessed barred windows -->
+<g>
+ <g transform="translate(116 82)"><path fill="#25312e" d="M0 0h126v91H0z"/><path fill="#435551" d="M7 7h112v77H7z"/><path fill="#d5c99f" opacity=".11" d="M7 7h112v77H7z"/><path stroke="#bdc0b3" stroke-width="5" d="M18 8v75m24-75v75m24-75v75m24-75v75m24-75v75M8 44h110"/></g>
+ <g transform="translate(318 82)"><path fill="#25312e" d="M0 0h126v91H0z"/><path fill="#435551" d="M7 7h112v77H7z"/><path fill="#d5c99f" opacity=".11" d="M7 7h112v77H7z"/><path stroke="#bdc0b3" stroke-width="5" d="M18 8v75m24-75v75m24-75v75m24-75v75m24-75v75M8 44h110"/></g>
+ <g transform="translate(520 82)"><path fill="#25312e" d="M0 0h126v91H0z"/><path fill="#435551" d="M7 7h112v77H7z"/><path fill="#d5c99f" opacity=".11" d="M7 7h112v77H7z"/><path stroke="#bdc0b3" stroke-width="5" d="M18 8v75m24-75v75m24-75v75m24-75v75m24-75v75M8 44h110"/></g>
+ <g transform="translate(722 82)"><path fill="#25312e" d="M0 0h126v91H0z"/><path fill="#435551" d="M7 7h112v77H7z"/><path fill="#d5c99f" opacity=".11" d="M7 7h112v77H7z"/><path stroke="#bdc0b3" stroke-width="5" d="M18 8v75m24-75v75m24-75v75m24-75v75m24-75v75M8 44h110"/></g>
+ <g transform="translate(924 82)"><path fill="#25312e" d="M0 0h126v91H0z"/><path fill="#435551" d="M7 7h112v77H7z"/><path fill="#d5c99f" opacity=".11" d="M7 7h112v77H7z"/><path stroke="#bdc0b3" stroke-width="5" d="M18 8v75m24-75v75m24-75v75m24-75v75m24-75v75M8 44h110"/></g>
+ <g transform="translate(1126 82)"><path fill="#25312e" d="M0 0h100v91H0z"/><path fill="#435551" d="M7 7h86v77H7z"/><path fill="#d5c99f" opacity=".11" d="M7 7h86v77H7z"/><path stroke="#bdc0b3" stroke-width="5" d="M18 8v75m24-75v75m24-75v75m24-75v75M8 44h82"/></g>
+</g>
+<!-- Security wire silhouette -->
+<path fill="none" stroke="#171f1d" stroke-width="4" d="M0 8h1280"/>
+<path fill="none" stroke="#a5a99b" stroke-opacity=".45" stroke-width="2" d="M0 15h1280M0 22h1280"/>
+<g fill="none" stroke="#9ea295" stroke-opacity=".48" stroke-width="2">
+ <path d="M0 14q22-31 44 0t44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0"/>
+</g>
+<!-- Yard line markings worn into concrete -->
+<path fill="none" stroke="#ded9c8" stroke-opacity=".44" stroke-width="4" d="M78 292h1124M78 607h1124"/>
+<path fill="none" stroke="#ded9c8" stroke-opacity=".42" stroke-width="4" d="M640 292v315m0-248a92 92 0 1 1 0 184 92 92 0 1 1 0-184z"/>
+<path fill="none" stroke="#ded9c8" stroke-opacity=".24" stroke-width="2" d="M120 318h1040m-1040 262h1040"/>
+<!-- Benches set back from play area -->
+<g transform="translate(178 472)"><ellipse cx="85" cy="65" rx="97" ry="13" fill="#222824" opacity=".3"/><path fill="#594b3d" d="M0 0h170v24H0z"/><path fill="#40382f" d="M14 24h12v53H14zm130 0h12v53h-12z"/><path fill="#79664f" d="M-4 0h178v7H-4z"/></g>
+<g transform="translate(932 472)"><ellipse cx="85" cy="65" rx="97" ry="13" fill="#222824" opacity=".3"/><path fill="#594b3d" d="M0 0h170v24H0z"/><path fill="#40382f" d="M14 24h12v53H14zm130 0h12v53h-12z"/><path fill="#79664f" d="M-4 0h178v7H-4z"/></g>
+<!-- Small raised planters -->
+<g transform="translate(180 594)"><path fill="#525d4f" d="M0 0h170v44H0z"/><path fill="#697661" d="M0 0h170v8H0z"/><g fill="#71866b"><circle cx="25" cy="4" r="16"/><circle cx="58" cy="4" r="18"/><circle cx="91" cy="4" r="15"/><circle cx="124" cy="4" r="17"/><circle cx="153" cy="4" r="14"/></g></g>
+<g transform="translate(930 594)"><path fill="#525d4f" d="M0 0h170v44H0z"/><path fill="#697661" d="M0 0h170v8H0z"/><g fill="#71866b"><circle cx="25" cy="4" r="16"/><circle cx="58" cy="4" r="18"/><circle cx="91" cy="4" r="15"/><circle cx="124" cy="4" r="17"/><circle cx="153" cy="4" r="14"/></g></g>
+<!-- Cracks, drain and subtle yard wear -->
+<path fill="none" stroke="#424a44" stroke-opacity=".38" stroke-width="3" d="M486 661l22-9-5-18 14-9m252 63-18-16 4-13-12-10M72 396l29-10 9-18m1065 153-20 12 5 16-17 14"/>
+<g fill="#353c37" opacity=".35"><circle cx="477" cy="375" r="3"/><circle cx="802" cy="458" r="4"/><circle cx="548" cy="545" r="2"/><circle cx="761" cy="330" r="3"/><circle cx="1050" cy="420" r="3"/><circle cx="250" cy="430" r="2"/></g>
+<!-- Edge shading -->
+<path fill="none" stroke="#17201d" stroke-opacity=".22" stroke-width="34" d="M18 18h1244v684H18z"/>
+</svg>

@@ -162,8 +162,8 @@ func _creer_decor() -> void:
 	_prisonnier.sprite_frames = _creer_animation("veille", [SPRITE_PRISONNIER_1, SPRITE_PRISONNIER_2], 2.2)
 	_prisonnier.animation = "veille"
 	_prisonnier.play()
-	_prisonnier.position = Vector2(390, 479)
-	_prisonnier.scale = Vector2(7.0, 7.0)
+	_prisonnier.position = Vector2(390, 495)
+	_prisonnier.scale = Vector2(5.0, 5.0)
 	_prisonnier.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_prisonnier.z_index = 2
 	add_child(_prisonnier)
@@ -175,8 +175,8 @@ func _creer_decor() -> void:
 	_gardien.sprite_frames.add_frame("repos", SPRITE_GARDIEN_1)
 	_gardien.animation = "repos"
 	_gardien.play()
-	_gardien.position = Vector2(_garde_x, 620)
-	_gardien.scale = Vector2(7.0, 7.0)
+	_gardien.position = Vector2(_garde_x, 652)
+	_gardien.scale = Vector2(5.0, 5.0)
 	_gardien.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_gardien.z_index = 3
 	add_child(_gardien)
@@ -234,7 +234,7 @@ func _animer_retournement() -> void:
 	if not is_instance_valid(_gardien):
 		return
 	var tween := create_tween()
-	tween.tween_property(_gardien, "scale:x", 0.6, 0.1)
+	tween.tween_property(_gardien, "scale:x", 0.45, 0.1)
 	tween.tween_callback(func():
 		_gardien.flip_h = _direction < 0.0
 		if _dos_tourne:
@@ -242,7 +242,7 @@ func _animer_retournement() -> void:
 		else:
 			_gardien.play("marche")
 	)
-	tween.tween_property(_gardien, "scale:x", 7.0, 0.1)
+	tween.tween_property(_gardien, "scale:x", 5.0, 0.1)
 
 
 func _recuperer_cle() -> void:
@@ -253,13 +253,13 @@ func _recuperer_cle() -> void:
 	if is_instance_valid(_prisonnier) and is_instance_valid(_cle):
 		var action := create_tween()
 		action.set_parallel(true)
-		action.tween_property(_prisonnier, "position", Vector2(420, 479), 0.3)
+		action.tween_property(_prisonnier, "position", Vector2(410, 495), 0.3)
 		action.tween_property(_prisonnier, "rotation", -0.08, 0.15)
-		action.tween_property(_prisonnier, "scale", Vector2(7.4, 6.6), 0.18)
+		action.tween_property(_prisonnier, "scale", Vector2(5.4, 4.6), 0.18)
 		action.tween_property(_cle, "position", Vector2(430, 405), 0.34)
 		action.tween_property(_cle, "scale", Vector2.ZERO, 0.34)
 		action.set_parallel(false)
-		action.tween_property(_prisonnier, "scale", Vector2(7.0, 7.0), 0.12)
+		action.tween_property(_prisonnier, "scale", Vector2(5.0, 5.0), 0.12)
 		action.tween_callback(func(): terminer(true, 1))
 	else:
 		terminer(true, 1)
@@ -276,8 +276,8 @@ func _afficher_intro() -> void:
 	voile.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_intro.add_child(voile)
 	var carte := PanelContainer.new()
-	carte.position = Vector2(310, 188)
-	carte.size = Vector2(660, 330)
+	carte.position = Vector2(250, 160)
+	carte.size = Vector2(780, 400)
 	carte.add_theme_stylebox_override("panel", _style(Color("282927"), Color("A8874E"), 2))
 	_intro.add_child(carte)
 	carte.modulate.a = 0.0
@@ -288,7 +288,7 @@ func _afficher_intro() -> void:
 	contenu.add_theme_constant_override("separation", 14)
 	carte.add_child(contenu)
 	var entete := Label.new()
-	entete.text = "MISSION 01  /  INFILTRATION"
+	entete.text = "DOSSIER 01     •     INFILTRATION"
 	entete.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	entete.add_theme_font_size_override("font_size", 16)
 	entete.add_theme_color_override("font_color", Color("B7A47C"))
@@ -300,20 +300,20 @@ func _afficher_intro() -> void:
 	titre.add_theme_color_override("font_color", Color("E6C77A"))
 	contenu.add_child(titre)
 	var texte := Label.new()
-	texte.text = "Le gardien patrouille devant ta cellule.\nIl s’arrête et te tourne le dos au bout du couloir."
+	texte.text = "Objectif : prendre la clé posée au poste de garde.\nObserve la ronde et agis quand le gardien te tourne le dos."
 	texte.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	texte.add_theme_font_size_override("font_size", 20)
 	texte.add_theme_color_override("font_color", Color("E7E2D8"))
 	contenu.add_child(texte)
 	var consigne := Label.new()
-	consigne.text = "Quand il regarde ailleurs, appuie sur E pour saisir la clé.\nDeux alertes sont tolérées."
+	consigne.text = "Appuie sur E pour saisir la clé.\nDeux fausses alertes sont tolérées ; la troisième te fait repérer."
 	consigne.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	consigne.add_theme_font_size_override("font_size", 18)
 	consigne.add_theme_color_override("font_color", Color("C9C6BC"))
 	contenu.add_child(consigne)
 	var bouton := Button.new()
-	bouton.text = "COMMENCER LE DÉFI"
-	bouton.custom_minimum_size = Vector2(250, 50)
+	bouton.text = "ENTRER DANS LA CELLULE"
+	bouton.custom_minimum_size = Vector2(290, 52)
 	bouton.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	bouton.add_theme_font_size_override("font_size", 19)
 	var normal := StyleBoxFlat.new()
@@ -337,9 +337,9 @@ func _afficher_intro() -> void:
 	aide.add_theme_font_size_override("font_size", 14)
 	aide.add_theme_color_override("font_color", Color("A7A59D"))
 	contenu.add_child(aide)
-	var portrait_prisonnier := _creer_portrait(SPRITE_PRISONNIER_1, Vector2(230, 362))
+	var portrait_prisonnier := _creer_portrait(SPRITE_PRISONNIER_1, Vector2(174, 326))
 	_intro.add_child(portrait_prisonnier)
-	var portrait_gardien := _creer_portrait(SPRITE_GARDIEN_1, Vector2(950, 362))
+	var portrait_gardien := _creer_portrait(SPRITE_GARDIEN_1, Vector2(1032, 326))
 	_intro.add_child(portrait_gardien)
 	var apparition_portraits := create_tween().set_parallel(true)
 	apparition_portraits.tween_property(portrait_prisonnier, "modulate:a", 1.0, 0.35)
@@ -350,7 +350,7 @@ func _creer_portrait(image: Texture2D, emplacement: Vector2) -> TextureRect:
 	var portrait := TextureRect.new()
 	portrait.texture = image
 	portrait.position = emplacement
-	portrait.size = Vector2(100, 100)
+	portrait.size = Vector2(56, 56)
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -420,14 +420,14 @@ func _reinitialiser_minijeu() -> void:
 		_cle.position = Vector2(1050, 365)
 		_cle.scale = Vector2(0.78, 0.78)
 	if is_instance_valid(_prisonnier):
-		_prisonnier.position = Vector2(390, 479)
+		_prisonnier.position = Vector2(390, 495)
 		_prisonnier.modulate = Color.WHITE
 		_prisonnier.rotation = 0.0
 	if is_instance_valid(_gardien):
-		_gardien.position.x = _garde_x
+		_gardien.position = Vector2(_garde_x, 652)
 		_gardien.animation = "repos"
 		_gardien.play()
-		_gardien.scale = Vector2(7.0, 7.0)
+		_gardien.scale = Vector2(5.0, 5.0)
 		_gardien.flip_h = false
 	_afficher_intro()
 	_maj_interface()

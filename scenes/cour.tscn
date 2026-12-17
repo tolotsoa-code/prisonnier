@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" path="res://scripts/cour_prison.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/prisonnier_cour.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/borne_cle.tscn" id="5"]
 
 [node name="Cour" type="Node2D"]
 script = ExtResource("1")
