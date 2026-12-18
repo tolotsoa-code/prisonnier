@@ -35,6 +35,8 @@ position = Vector2(380, 350)
 nom_affiche = "Prisonnier"
 dialogue_id = "cour_prisonnier"
 couleur = Color(0.73, 0.48, 0.32, 1)
+se_deplace = true
+drapeau_conseil = "conseil_cle_recu"
 
 [node name="Borne" parent="." instance=ExtResource("5")]
 position = Vector2(920, 350)

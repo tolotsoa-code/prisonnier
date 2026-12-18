@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" path="res://scripts/rencontre_prison.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/prisonnier_cour.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/borne_cle.tscn" id="5"]
 
 [node name="BlocB" type="Node2D"]
 script = ExtResource("1")
@@ -29,14 +29,18 @@ taille = Vector2(250, 72)
 requiert_interaction = true
 
 [node name="PrisonnierDeux" parent="." instance=ExtResource("3")]
-position = Vector2(360, 340)
+position = Vector2(480, 370)
 nom_affiche = "Prisonnier"
 dialogue_id = "bloc_b_prisonnier"
-couleur = Color(0.37, 0.50, 0.46, 1)
+se_deplace = true
+drapeau_conseil = "conseil_badge_recu"
 
 [node name="Borne" parent="." instance=ExtResource("5")]
-position = Vector2(980, 340)
+position = Vector2(1010, 500)
 libelle = "Défi du badge"
+numero_defi = "02"
+titre_defi = "LE BADGE"
+symbole_badge = true
 
 [node name="Joueur" parent="." instance=ExtResource("2")]
 position = Vector2(640, 560)
