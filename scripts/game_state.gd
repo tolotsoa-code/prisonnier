@@ -27,7 +27,7 @@ var lieu_retour := ""
 ## Nom du minijeu en cours (fixé par le lieu avant le lancement).
 var minijeu_en_cours := ""
 
-	
+	   
 func _ready() -> void:
 	_creer_actions()
 

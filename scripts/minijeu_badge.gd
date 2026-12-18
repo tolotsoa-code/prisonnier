@@ -1,19 +1,24 @@
 extends Minijeu
 ## Parcours d'exploration entre la cellule et l'ancienne réserve.
 
-const POSITION_DEPART := Vector2(155, 370)
+const POSITION_DEPART := Vector2(900, 205)
 const DUREE_TENTATIVE := 45.0
+const DECOR_CELLULE := preload("res://assets/cellule.png")
+const RETOUR_CELLULE := Rect2(740, 75, 315, 230)
 
 var _joueur: Joueur
 var _badge: Interactif
 var _porte: Interactif
+var _porte_reserve: Interactif
 var _collision_porte: CollisionShape2D
+var _collision_porte_reserve: CollisionShape2D
 var _label: Label
 var _temps_restant := DUREE_TENTATIVE
 var _actif := true
 var _porte_ouverte := false
+var _porte_reserve_ouverte := false
 var _badge_recupere := false
-var _message := "Ouvre la porte avec ta clé, puis cherche le badge dans la réserve."
+var _message := "Tu es dans la troisième cellule. Utilise ta clé pour sortir, puis entre dans la cellule du badge."
 
 
 func _ready() -> void:
@@ -23,9 +28,12 @@ func _ready() -> void:
 	_joueur = $Joueur
 	_badge = $Badge
 	_porte = $Porte
+	_porte_reserve = $PorteReserve
 	_collision_porte = $PorteBloquee/Forme
+	_collision_porte_reserve = $PorteReserveBloquee/Forme
 	_badge.active.connect(_recuperer_badge)
 	_porte.active.connect(_ouvrir_porte)
+	_porte_reserve.active.connect(_ouvrir_porte_reserve)
 	_creer_murs()
 	_creer_interface()
 	if not GameState.a_drapeau(GameState.DRAPEAU_CLE_CELLULE):
@@ -39,7 +47,7 @@ func _process(delta: float) -> void:
 	if not _actif:
 		return
 	_temps_restant -= delta
-	if _badge_recupere and _joueur.position.x < 330.0:
+	if _badge_recupere and RETOUR_CELLULE.has_point(_joueur.position):
 		_actif = false
 		GameState.ajouter_objet("Badge spécial")
 		GameState.poser_drapeau(GameState.DRAPEAU_BADGE)
@@ -57,24 +65,45 @@ func _ouvrir_porte() -> void:
 	if not _actif or _porte_ouverte:
 		return
 	if not GameState.a_drapeau(GameState.DRAPEAU_CLE_CELLULE):
-		_message = "La porte est verrouillée. Il te faut la clé de ta cellule."
+		_message = "Tu as besoin de la clé pour sortir de ta cellule."
 		_maj_interface()
 		return
 	_porte_ouverte = true
 	_collision_porte.set_deferred("disabled", true)
 	_porte.visible = false
-	_message = "La porte est ouverte. Traverse le couloir jusqu'à la réserve."
+	_porte.set_deferred("monitoring", false)
+	_message = "Traverse le couloir jusqu'à la deuxième porte et utilise la clé pour entrer dans la cellule du badge."
+	_maj_interface()
+	queue_redraw()
+
+
+func _ouvrir_porte_reserve() -> void:
+	if not _actif or _porte_reserve_ouverte:
+		return
+	if not _porte_ouverte:
+		_message = "Ouvre d'abord la porte de ta troisième cellule."
+		_maj_interface()
+		return
+	if not GameState.a_drapeau(GameState.DRAPEAU_CLE_CELLULE):
+		_message = "La clé est nécessaire pour entrer dans la cellule du badge."
+		_maj_interface()
+		return
+	_porte_reserve_ouverte = true
+	_collision_porte_reserve.set_deferred("disabled", true)
+	_porte_reserve.visible = false
+	_porte_reserve.set_deferred("monitoring", false)
+	_message = "La cellule est ouverte. Entre et récupère le badge sur l'étagère."
 	_maj_interface()
 	queue_redraw()
 
 
 func _recuperer_badge() -> void:
-	if not _actif or not _porte_ouverte or _badge_recupere:
+	if not _actif or not _porte_reserve_ouverte or _badge_recupere:
 		return
 	_badge_recupere = true
 	_badge.visible = false
 	_badge.set_deferred("monitoring", false)
-	_message = "Badge récupéré ! Retourne dans ta cellule pour valider la mission."
+	_message = "Badge récupéré ! Retourne dans ta troisième cellule pour valider la mission."
 	_maj_interface()
 	queue_redraw()
 
@@ -87,12 +116,14 @@ func _creer_murs() -> void:
 	_ajouter_rectangle(murs, Vector2(640, 735), Vector2(1280, 30))
 	_ajouter_rectangle(murs, Vector2(-15, 360), Vector2(30, 720))
 	_ajouter_rectangle(murs, Vector2(1295, 360), Vector2(30, 720))
-	# Cloison entre la cellule et le couloir, avec l'ouverture gardée par la porte.
-	_ajouter_rectangle(murs, Vector2(420, 140), Vector2(28, 280))
-	_ajouter_rectangle(murs, Vector2(420, 580), Vector2(28, 280))
-	# Cloison de la réserve : le passage central reste ouvert.
-	_ajouter_rectangle(murs, Vector2(850, 140), Vector2(28, 280))
-	_ajouter_rectangle(murs, Vector2(850, 580), Vector2(28, 280))
+	_ajouter_rectangle(murs, Vector2(640, 582), Vector2(1280, 24))
+	# Murs verticaux entre les trois cellules.
+	for x in [360.0, 720.0, 1070.0]:
+		_ajouter_rectangle(murs, Vector2(x, 160), Vector2(24, 320))
+	# Mur des portes : deux ouvertures, chacune bloquée par un battant verrouillé.
+	_ajouter_rectangle(murs, Vector2(230, 330), Vector2(460, 24))
+	_ajouter_rectangle(murs, Vector2(685, 330), Vector2(210, 24))
+	_ajouter_rectangle(murs, Vector2(1095, 330), Vector2(370, 24))
 
 
 func _ajouter_rectangle(parent: StaticBody2D, position_forme: Vector2, taille: Vector2) -> void:
@@ -148,52 +179,36 @@ func _reinitialiser_minijeu() -> void:
 	_actif = true
 	_temps_restant = DUREE_TENTATIVE
 	_porte_ouverte = false
+	_porte_reserve_ouverte = false
 	_badge_recupere = false
 	_joueur.position = POSITION_DEPART
 	_collision_porte.set_deferred("disabled", false)
+	_collision_porte_reserve.set_deferred("disabled", false)
 	_porte.visible = true
+	_porte.set_deferred("monitoring", true)
+	_porte_reserve.visible = true
+	_porte_reserve.set_deferred("monitoring", true)
 	_badge.visible = true
 	_badge.set_deferred("monitoring", true)
-	_message = "Ouvre la porte avec ta clé, puis cherche le badge dans la réserve."
+	_message = "Tu es dans la troisième cellule. Utilise ta clé pour sortir, puis entre dans la cellule du badge."
 	_maj_interface()
 	queue_redraw()
 
 
 func _draw() -> void:
-	# Trois espaces lisibles : cellule, couloir et réserve.
-	draw_rect(Rect2(0, 0, 1280, 720), Color("777F7B"))
-	draw_rect(Rect2(0, 0, 410, 720), Color("858B88"))
-	draw_rect(Rect2(430, 0, 410, 720), Color("686F6C"))
-	draw_rect(Rect2(860, 0, 420, 720), Color("858B88"))
-	draw_line(Vector2(0, 0), Vector2(1280, 0), Color("343C3A"), 24)
-	draw_line(Vector2(0, 720), Vector2(1280, 720), Color("343C3A"), 24)
-	draw_line(Vector2(0, 0), Vector2(0, 720), Color("343C3A"), 24)
-	draw_line(Vector2(1280, 0), Vector2(1280, 720), Color("343C3A"), 24)
-	# Dalles du couloir et libellés des salles.
-	for x in range(460, 840, 80):
-		draw_line(Vector2(x, 185), Vector2(x, 690), Color("818783"), 2)
-	draw_string(ThemeDB.fallback_font, Vector2(45, 160), "CELLULE", HORIZONTAL_ALIGNMENT_CENTER, 320, 24, Color("F3EFE6"))
-	draw_string(ThemeDB.fallback_font, Vector2(450, 160), "COULOIR", HORIZONTAL_ALIGNMENT_CENTER, 380, 24, Color("F3EFE6"))
-	draw_string(ThemeDB.fallback_font, Vector2(880, 160), "ANCIENNE RÉSERVE", HORIZONTAL_ALIGNMENT_CENTER, 360, 24, Color("F3EFE6"))
-	# Lit, couverture et petite tablette dans la cellule.
-	draw_rect(Rect2(65, 300, 230, 160), Color("4D5754"))
-	draw_rect(Rect2(80, 315, 200, 58), Color("D4D0C4"))
-	draw_rect(Rect2(80, 380, 200, 65), Color("667D80"))
-	draw_rect(Rect2(55, 460, 250, 18), Color("333B38"))
-	draw_rect(Rect2(285, 535, 70, 34), Color("594A3C"))
-	# Étagères et caisses dans la réserve.
-	for y in [245, 500]:
-		draw_rect(Rect2(930, y, 270, 22), Color("594A3C"))
-		draw_rect(Rect2(945, y - 64, 242, 62), Color("5C6862"))
-		for x in range(960, 1180, 55):
-			draw_rect(Rect2(x, y - 50, 40, 38), Color("9B8D6D"))
-	# Porte à barreaux : s'efface lorsque le joueur la déverrouille.
-	if not _porte_ouverte:
-		draw_rect(Rect2(407, 292, 26, 136), Color("3B4441"))
-		for y in range(300, 425, 22):
-			draw_line(Vector2(408, y), Vector2(432, y), Color("CBD0C8"), 5)
-	else:
-		draw_line(Vector2(420, 300), Vector2(365, 270), Color("CBD0C8"), 8)
-	# Badge posé sur l'étagère du fond, hors du passage.
-	draw_rect(Rect2(1060, 335, 84, 58), Color("E6B84A"), false, 2)
+	draw_texture_rect(DECOR_CELLULE, Rect2(Vector2.ZERO, Vector2(1280, 720)), false)
+	draw_string(ThemeDB.fallback_font, Vector2(735, 118), "CELLULE 3 — DÉPART", HORIZONTAL_ALIGNMENT_CENTER, 320, 19, Color("F3EFE6"))
+	draw_string(ThemeDB.fallback_font, Vector2(365, 118), "CELLULE DU BADGE", HORIZONTAL_ALIGNMENT_CENTER, 340, 19, Color("F3EFE6"))
+	draw_string(ThemeDB.fallback_font, Vector2(0, 488), "COULOIR", HORIZONTAL_ALIGNMENT_CENTER, 1280, 20, Color("F3EFE6"))
+	if _porte_ouverte:
+		_dessiner_porte_ouverte(Vector2(850, 330))
+	if _porte_reserve_ouverte:
+		_dessiner_porte_ouverte(Vector2(520, 330))
+
+
+func _dessiner_porte_ouverte(centre: Vector2) -> void:
+	draw_rect(Rect2(centre - Vector2(53, 18), Vector2(106, 36)), Color("555B5D"))
+	draw_rect(Rect2(centre - Vector2(53, 18), Vector2(106, 36)), Color("A6AAAB"), false, 3)
+	draw_line(centre + Vector2(-43, -13), centre + Vector2(-43, 13), Color("343A3B"), 3)
+	draw_line(centre + Vector2(43, -13), centre + Vector2(43, 13), Color("343A3B"), 3)
 
