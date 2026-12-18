@@ -4,7 +4,12 @@ extends Minijeu
 const POSITION_DEPART := Vector2(900, 205)
 const DUREE_TENTATIVE := 45.0
 const DECOR_CELLULE := preload("res://assets/cellule.png")
+const IMAGE_GARDE_A := preload("res://assets/minijeux/gardien_marche_a.svg")
+const IMAGE_GARDE_B := preload("res://assets/minijeux/gardien_marche_b.svg")
 const RETOUR_CELLULE := Rect2(740, 75, 315, 230)
+const ZONE_COULOIR := Rect2(0, 355, 1280, 215)
+const PORTEE_GARDE := 235.0
+const ANGLE_GARDE := 38.0
 
 var _joueur: Joueur
 var _badge: Interactif
@@ -13,17 +18,21 @@ var _porte_reserve: Interactif
 var _collision_porte: CollisionShape2D
 var _collision_porte_reserve: CollisionShape2D
 var _label: Label
+var _garde: AnimatedSprite2D
 var _temps_restant := DUREE_TENTATIVE
 var _actif := true
 var _porte_ouverte := false
 var _porte_reserve_ouverte := false
 var _badge_recupere := false
-var _message := "Tu es dans la troisième cellule. Utilise ta clé pour sortir, puis entre dans la cellule du badge."
+var _message := "Tu es dans la troisième cellule. Utilise ta clé pour sortir, puis rejoins la cellule latérale du badge."
+var _garde_x := 1080.0
+var _garde_sens := -1.0
 
 
 func _ready() -> void:
 	proposer_reessayer_apres_echec = true
 	texte_reussite = "Félicitations ! Tu as récupéré le badge spécial.\nTu peux maintenant continuer ton aventure."
+	texte_echec = "Le garde t'a repéré ! Défi échoué. Essaie encore."
 	afficher_score = false
 	_joueur = $Joueur
 	_badge = $Badge
@@ -36,6 +45,7 @@ func _ready() -> void:
 	_porte_reserve.active.connect(_ouvrir_porte_reserve)
 	_creer_murs()
 	_creer_interface()
+	_creer_garde()
 	if not GameState.a_drapeau(GameState.DRAPEAU_CLE_CELLULE):
 		_actif = false
 		_message = "La clé de ta cellule est nécessaire pour commencer cette épreuve."
@@ -47,6 +57,12 @@ func _process(delta: float) -> void:
 	if not _actif:
 		return
 	_temps_restant -= delta
+	_avancer_garde(delta)
+	if _garde_voit_joueur():
+		_actif = false
+		_message = "Le garde t'a repéré dans le couloir."
+		terminer(false, 0)
+		return
 	if _badge_recupere and RETOUR_CELLULE.has_point(_joueur.position):
 		_actif = false
 		GameState.ajouter_objet("Badge spécial")
@@ -72,7 +88,7 @@ func _ouvrir_porte() -> void:
 	_collision_porte.set_deferred("disabled", true)
 	_porte.visible = false
 	_porte.set_deferred("monitoring", false)
-	_message = "Traverse le couloir jusqu'à la deuxième porte et utilise la clé pour entrer dans la cellule du badge."
+	_message = "Traverse le couloir jusqu'à la cellule latérale. Évite le cône de vision du garde."
 	_maj_interface()
 	queue_redraw()
 
@@ -92,7 +108,7 @@ func _ouvrir_porte_reserve() -> void:
 	_collision_porte_reserve.set_deferred("disabled", true)
 	_porte_reserve.visible = false
 	_porte_reserve.set_deferred("monitoring", false)
-	_message = "La cellule est ouverte. Entre et récupère le badge sur l'étagère."
+	_message = "La cellule latérale est ouverte. Entre et récupère le badge."
 	_maj_interface()
 	queue_redraw()
 
@@ -121,8 +137,8 @@ func _creer_murs() -> void:
 	for x in [360.0, 720.0, 1070.0]:
 		_ajouter_rectangle(murs, Vector2(x, 160), Vector2(24, 320))
 	# Mur des portes : deux ouvertures, chacune bloquée par un battant verrouillé.
-	_ajouter_rectangle(murs, Vector2(230, 330), Vector2(460, 24))
-	_ajouter_rectangle(murs, Vector2(685, 330), Vector2(210, 24))
+	_ajouter_rectangle(murs, Vector2(60, 330), Vector2(120, 24))
+	_ajouter_rectangle(murs, Vector2(515, 330), Vector2(550, 24))
 	_ajouter_rectangle(murs, Vector2(1095, 330), Vector2(370, 24))
 
 
@@ -148,6 +164,46 @@ func _creer_interface() -> void:
 	_label.add_theme_font_size_override("font_size", 25)
 	_label.add_theme_color_override("font_color", Color("222E76"))
 	couche.add_child(_label)
+
+
+func _creer_garde() -> void:
+	var images := SpriteFrames.new()
+	images.add_animation("patrouille")
+	images.set_animation_speed("patrouille", 5.0)
+	images.set_animation_loop("patrouille", true)
+	images.add_frame("patrouille", IMAGE_GARDE_A)
+	images.add_frame("patrouille", IMAGE_GARDE_B)
+	_garde = AnimatedSprite2D.new()
+	_garde.sprite_frames = images
+	_garde.animation = "patrouille"
+	_garde.position = Vector2(_garde_x, 435)
+	_garde.scale = Vector2(0.42, 0.42)
+	_garde.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_garde.play()
+	add_child(_garde)
+
+
+func _avancer_garde(delta: float) -> void:
+	_garde_x += _garde_sens * 125.0 * delta
+	if _garde_x < 260.0:
+		_garde_x = 260.0
+		_garde_sens = 1.0
+	elif _garde_x > 1120.0:
+		_garde_x = 1120.0
+		_garde_sens = -1.0
+	_garde.position.x = _garde_x
+	_garde.flip_h = _garde_sens > 0.0
+	queue_redraw()
+
+
+func _garde_voit_joueur() -> bool:
+	if not ZONE_COULOIR.has_point(_joueur.position):
+		return false
+	var direction_vers_joueur := _joueur.position - Vector2(_garde_x, 435.0)
+	if direction_vers_joueur.length() > PORTEE_GARDE or direction_vers_joueur == Vector2.ZERO:
+		return false
+	var direction_garde := Vector2(_garde_sens, 0.0)
+	return direction_garde.dot(direction_vers_joueur.normalized()) >= cos(deg_to_rad(ANGLE_GARDE))
 
 
 func _ajouter_bouton_retour() -> void:
@@ -190,7 +246,12 @@ func _reinitialiser_minijeu() -> void:
 	_porte_reserve.set_deferred("monitoring", true)
 	_badge.visible = true
 	_badge.set_deferred("monitoring", true)
-	_message = "Tu es dans la troisième cellule. Utilise ta clé pour sortir, puis entre dans la cellule du badge."
+	_message = "Tu es dans la troisième cellule. Utilise ta clé pour sortir, puis rejoins la cellule latérale du badge."
+	_garde_x = 1080.0
+	_garde_sens = -1.0
+	if is_instance_valid(_garde):
+		_garde.position = Vector2(_garde_x, 435)
+		_garde.flip_h = false
 	_maj_interface()
 	queue_redraw()
 
@@ -198,12 +259,13 @@ func _reinitialiser_minijeu() -> void:
 func _draw() -> void:
 	draw_texture_rect(DECOR_CELLULE, Rect2(Vector2.ZERO, Vector2(1280, 720)), false)
 	draw_string(ThemeDB.fallback_font, Vector2(735, 118), "CELLULE 3 — DÉPART", HORIZONTAL_ALIGNMENT_CENTER, 320, 19, Color("F3EFE6"))
-	draw_string(ThemeDB.fallback_font, Vector2(365, 118), "CELLULE DU BADGE", HORIZONTAL_ALIGNMENT_CENTER, 340, 19, Color("F3EFE6"))
+	draw_string(ThemeDB.fallback_font, Vector2(0, 118), "CELLULE LATÉRALE — BADGE", HORIZONTAL_ALIGNMENT_CENTER, 350, 19, Color("F3EFE6"))
 	draw_string(ThemeDB.fallback_font, Vector2(0, 488), "COULOIR", HORIZONTAL_ALIGNMENT_CENTER, 1280, 20, Color("F3EFE6"))
+	_dessiner_cone_garde()
 	if _porte_ouverte:
 		_dessiner_porte_ouverte(Vector2(850, 330))
 	if _porte_reserve_ouverte:
-		_dessiner_porte_ouverte(Vector2(520, 330))
+		_dessiner_porte_ouverte(Vector2(180, 330))
 
 
 func _dessiner_porte_ouverte(centre: Vector2) -> void:
@@ -211,4 +273,15 @@ func _dessiner_porte_ouverte(centre: Vector2) -> void:
 	draw_rect(Rect2(centre - Vector2(53, 18), Vector2(106, 36)), Color("A6AAAB"), false, 3)
 	draw_line(centre + Vector2(-43, -13), centre + Vector2(-43, 13), Color("343A3B"), 3)
 	draw_line(centre + Vector2(43, -13), centre + Vector2(43, 13), Color("343A3B"), 3)
+
+
+func _dessiner_cone_garde() -> void:
+	var centre := Vector2(_garde_x, 435)
+	var axe := Vector2(_garde_sens, 0.0)
+	var angle := deg_to_rad(ANGLE_GARDE)
+	var gauche := centre + Vector2.from_angle(axe.angle() - angle) * PORTEE_GARDE
+	var droite := centre + Vector2.from_angle(axe.angle() + angle) * PORTEE_GARDE
+	draw_colored_polygon(PackedVector2Array([centre, gauche, droite]), Color(0.9, 0.16, 0.12, 0.22))
+	draw_line(centre, gauche, Color(0.9, 0.22, 0.14, 0.65), 2.0)
+	draw_line(centre, droite, Color(0.9, 0.22, 0.14, 0.65), 2.0)
 

@@ -51,7 +51,7 @@ Si Godot propose de convertir le projet vers une version plus récente, acceptez
 1. Dans le bloc B, parle au deuxième prisonnier.
 2. Active la borne « Défi du badge » pour entrer dans le parcours.
 3. Tu commences dans la troisième cellule. Approche-toi de sa porte et appuie sur E pour l'ouvrir avec la clé.
-4. Traverse le couloir, puis ouvre avec la même clé la porte de la cellule voisine où se trouve le badge.
+4. Traverse le couloir en surveillant le garde, puis ouvre avec la même clé la porte de la cellule latérale où se trouve le badge. Si le garde te voit, le défi échoue.
 5. Récupère le badge avec E, puis retourne dans ta troisième cellule avant la fin du temps.
 6. En cas d'échec, choisis « Recommencer ».
 7. Après validation, le badge reste dans l'inventaire et le bloc C devient accessible depuis la carte.

@@ -25,7 +25,7 @@ position = Vector2(850, 330)
 shape = SubResource("1")
 
 [node name="PorteReserveBloquee" type="StaticBody2D" parent="."]
-position = Vector2(520, 330)
+position = Vector2(180, 330)
 
 [node name="Forme" type="CollisionShape2D" parent="PorteReserveBloquee"]
 shape = SubResource("2")
@@ -35,11 +35,11 @@ position = Vector2(850, 352)
 libelle = "Sortir cellule 3"
 
 [node name="PorteReserve" parent="." instance=ExtResource("4")]
-position = Vector2(520, 352)
+position = Vector2(180, 352)
 libelle = "Entrer cellule badge"
 
 [node name="Badge" parent="." instance=ExtResource("3")]
-position = Vector2(565, 210)
+position = Vector2(180, 210)
 
 [node name="Joueur" parent="." instance=ExtResource("2")]
 position = Vector2(900, 205)
